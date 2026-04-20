@@ -190,6 +190,11 @@ const ScrollSequence = ({ frameCount = 285, children }) => {
         return () => {
             window.removeEventListener('resize', updateSize);
             if (trigger) trigger.kill();
+
+            // Fix Memory Leak: Clear image map on unmount
+            if (imagesRef.current) {
+                imagesRef.current.clear();
+            }
         };
     }, [renderFrame, getFrameForProgress]);
 

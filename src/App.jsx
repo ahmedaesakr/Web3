@@ -1,12 +1,22 @@
+import React, { Suspense, lazy } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-import Home from './pages/Home'
-import Studio from './pages/Studio'
-import Work from './pages/Work'
-import Contact from './pages/Contact'
 import ParticleBackground from './components/ParticleBackground'
+
+// Code splitting for route components to reduce initial bundle size
+const Home = lazy(() => import('./pages/Home'))
+const Studio = lazy(() => import('./pages/Studio'))
+const Work = lazy(() => import('./pages/Work'))
+const Contact = lazy(() => import('./pages/Contact'))
+
+// Fallback component while lazy-loaded routes are fetching
+const PageLoader = () => (
+    <div className="flex items-center justify-center min-h-[50vh]">
+        <div className="loader">LOADING...</div>
+    </div>
+)
 
 function App() {
     const location = useLocation()
@@ -18,12 +28,14 @@ function App() {
 
             <div className="flex-grow pt-24">
                 <AnimatePresence mode="wait">
-                    <Routes location={location} key={location.pathname}>
-                        <Route path="/" element={<Home />} />
-                        <Route path="/studio" element={<Studio />} />
-                        <Route path="/work" element={<Work />} />
-                        <Route path="/contact" element={<Contact />} />
-                    </Routes>
+                    <Suspense key={location.pathname} fallback={<PageLoader />}>
+                        <Routes location={location} key={location.pathname}>
+                            <Route path="/" element={<Home />} />
+                            <Route path="/studio" element={<Studio />} />
+                            <Route path="/work" element={<Work />} />
+                            <Route path="/contact" element={<Contact />} />
+                        </Routes>
+                    </Suspense>
                 </AnimatePresence>
             </div>
 
