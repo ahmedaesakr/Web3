@@ -193,6 +193,17 @@ const ScrollSequence = ({ frameCount = 285, children }) => {
         };
     }, [renderFrame, getFrameForProgress]);
 
+    // Memory Cleanup
+    useEffect(() => {
+        return () => {
+            // ⚡ Bolt Optimization: Free memory when component unmounts
+            // Prevents massive memory leaks on route changes that could crash the browser tab
+            if (imagesRef.current) {
+                imagesRef.current.clear();
+            }
+        };
+    }, []);
+
     const isFullyLoaded = loadProgress >= 100;
 
     return (
