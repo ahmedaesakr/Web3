@@ -1,0 +1,1 @@
+import{j as t,m as i}from"./index-M6xMMJAN.js";import{W as o}from"./WorkSection-lW6zZC7o.js";function n(){return t.jsx(i.div,{initial:{opacity:0},animate:{opacity:1},exit:{opacity:0},transition:{duration:.5},className:"pt-10",children:t.jsx(o,{})})}export{n as default};
