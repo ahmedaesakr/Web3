@@ -1,12 +1,15 @@
+import React, { Suspense } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-import Home from './pages/Home'
-import Studio from './pages/Studio'
-import Work from './pages/Work'
-import Contact from './pages/Contact'
 import ParticleBackground from './components/ParticleBackground'
+
+// Route-level code splitting
+const Home = React.lazy(() => import('./pages/Home'))
+const Studio = React.lazy(() => import('./pages/Studio'))
+const Work = React.lazy(() => import('./pages/Work'))
+const Contact = React.lazy(() => import('./pages/Contact'))
 
 function App() {
     const location = useLocation()
@@ -18,12 +21,14 @@ function App() {
 
             <div className="flex-grow pt-24">
                 <AnimatePresence mode="wait">
-                    <Routes location={location} key={location.pathname}>
-                        <Route path="/" element={<Home />} />
-                        <Route path="/studio" element={<Studio />} />
-                        <Route path="/work" element={<Work />} />
-                        <Route path="/contact" element={<Contact />} />
-                    </Routes>
+                    <Suspense key={location.pathname} fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+                        <Routes location={location}>
+                            <Route path="/" element={<Home />} />
+                            <Route path="/studio" element={<Studio />} />
+                            <Route path="/work" element={<Work />} />
+                            <Route path="/contact" element={<Contact />} />
+                        </Routes>
+                    </Suspense>
                 </AnimatePresence>
             </div>
 
