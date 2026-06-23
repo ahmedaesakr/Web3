@@ -1,0 +1,3 @@
+## 2024-06-23 - Code Splitting with React Router & Framer Motion
+**Learning:** When using `React.lazy` and `Suspense` for route-level code splitting with Framer Motion (`AnimatePresence`) for route transitions, `Suspense` must be placed inside of `AnimatePresence` as a direct child, and the `Suspense` component must receive the changing `key` attribute (e.g., `location.pathname`) instead of the `Routes` component to ensure exit animations trigger correctly.
+**Action:** When adding route-level code splitting to an app that uses Framer Motion for page transitions, ensure that `key` is moved from `Routes` to `Suspense`, and `Suspense` is immediately inside `AnimatePresence`.
